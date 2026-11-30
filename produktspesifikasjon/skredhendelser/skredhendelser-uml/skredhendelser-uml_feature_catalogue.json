@@ -1,0 +1,929 @@
+[
+  {
+    "name": "SkredObsHistorisk",
+    "description": "sted hvor det er beskrevet en skredhendelse fra historisk tid\n\nMerknad: Ofte er det skadestedet som er stedfestet og ikke selve skredet.",
+    "attributes": [
+      {
+        "name": "posisjon",
+        "type": "Punkt",
+        "description": "sted som objektet eksisterer på\n\n-- Definition --\nlocation where the object exists",
+        "cardinality": "1"
+      },
+      {
+        "name": "skredID",
+        "type": "CharacterString",
+        "description": "unik ID for skredhendelsen",
+        "cardinality": "1",
+        "taggedValues": {
+          "SOSI_navn": "SKREDID"
+        }
+      },
+      {
+        "name": "skredType",
+        "type": "SkredtypeDetaljert",
+        "description": "skredtype for skredhendelsen i henhold til kodeliste",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "definition": "hvilke skredmasser som er forbundet med skredfaren eller skredhendelsen\n\nMerknad 1: Ulike typer skredmasser som bl.a. stein, snø, fjell, jord og kombinasjoner av disse\nMerknad 2: Denne kodelisten er mer detaljert enn Skredtype definert i SOSI-standarden SKRED\n\n\n-- Definition - -\nwhat type of avalanche/landslide masses related to  the avalanche/landslide hazard or event  Note: Various types of avalanche/landslide masses, such as rock, snow, soil and combinations of these",
+          "asDictionary": "true",
+          "codeList": "https://register.geonorge.no/sosi-kodelister/samfunnssikkerhet/flom-og-skred/skredtypedetaljert"
+        },
+        "taggedValues": {
+          "SOSI_navn": "SKREDTYPE"
+        }
+      },
+      {
+        "name": "skredNavn",
+        "type": "CharacterString",
+        "description": "navn på skredet, gitt av den som har registrert skredet",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "SKREDNAVN"
+        }
+      },
+      {
+        "name": "stedsnavn",
+        "type": "CharacterString",
+        "description": "lokalt stedsnavn",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "STEDSNAVN"
+        }
+      },
+      {
+        "name": "skredTidspunkt",
+        "type": "DateTime",
+        "description": "tidsangivelse for når skredet gikk (dato og klokkeslett)",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "SKREDTIDSPUNKT"
+        }
+      },
+      {
+        "name": "nøyaktighetSkredTidspunkt",
+        "type": "NøyaktighetTidsangivelse",
+        "description": "hvor nøyaktig tidsangivelsen er",
+        "cardinality": "0..1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ikke registrert",
+              "label": "Tidsangivelse ikke registrert\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "Ukjent dato og tidspunkt",
+              "label": "Ukjent dato og tidspunkt\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "Eksakt",
+              "label": "Tidsangivelsen er eksakt"
+            },
+            {
+              "value": "+/- 1 min",
+              "label": "+/- 1 min"
+            },
+            {
+              "value": "+/- 2 min",
+              "label": "+/- 2 min"
+            },
+            {
+              "value": "+/- 5 min",
+              "label": "+/- 5 min"
+            },
+            {
+              "value": "+/- 10 min",
+              "label": "+/- 10 min"
+            },
+            {
+              "value": "+/- 15 min",
+              "label": "+/- 15 min"
+            },
+            {
+              "value": "+/- 30 min",
+              "label": "+/- 30 min"
+            },
+            {
+              "value": "+/- 1 time",
+              "label": "+/- 1 time"
+            },
+            {
+              "value": "+/- 4 timer",
+              "label": "+/- 4 timer"
+            },
+            {
+              "value": "+/- 12 timer",
+              "label": "+/- 12 timer"
+            },
+            {
+              "value": "+/- 1 dag",
+              "label": "+/- 1 dag"
+            },
+            {
+              "value": "+/- 2 dager",
+              "label": "+/- 2 dager"
+            },
+            {
+              "value": "+/- 4 dager",
+              "label": "+/- 4 dager"
+            },
+            {
+              "value": "+/- 8 dager",
+              "label": "+/- 8 dager"
+            },
+            {
+              "value": "+/- 16 dager",
+              "label": "+/- 16 dager"
+            },
+            {
+              "value": "+/-32 dager",
+              "label": "+/-32 dager"
+            },
+            {
+              "value": "+/- 64 dager",
+              "label": "+/- 64 dager"
+            },
+            {
+              "value": "+/-128 dager",
+              "label": "+/-128 dager"
+            },
+            {
+              "value": "+/- 6 måneder",
+              "label": "+/- 6 måneder"
+            },
+            {
+              "value": "+/- 1 år",
+              "label": "+/- 1 år"
+            },
+            {
+              "value": "+/- 2 år",
+              "label": "+/- 2 år"
+            },
+            {
+              "value": "+/- 5 år",
+              "label": "+/- 5 år"
+            },
+            {
+              "value": "+/- 10 år",
+              "label": "+/- 10 år"
+            },
+            {
+              "value": "+/- 25 år",
+              "label": "+/- 25 år"
+            },
+            {
+              "value": "+/- 50 år",
+              "label": "+/- 50 år"
+            },
+            {
+              "value": "Ukjent når på dagen",
+              "label": "Skredet gikk på oppgitt dato, men klokkeslettet er ukjent"
+            },
+            {
+              "value": "Ukjent når på året",
+              "label": "Skredet gikk i oppgitt år, men det er ukjent når på året det skjedde"
+            },
+            {
+              "value": "Usikkert",
+              "label": "Usikkert"
+            }
+          ],
+          "definition": "angir nøyaktighet for tidsangivelsen",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "NØYAKTIGHETSKREDTIDSPUNKT"
+        }
+      },
+      {
+        "name": "nøyaktighetSkredPosisjon",
+        "type": "NøyaktighetPosisjonsangivelse",
+        "description": "hvor nøyaktig posisjonsangivelsen av skredhendelsen er",
+        "cardinality": "0..1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "+/- 10 m",
+              "label": "+/- 10 m"
+            },
+            {
+              "value": "+/- 50 m",
+              "label": "+/- 50 m"
+            },
+            {
+              "value": "+/- 100 m",
+              "label": "+/- 100 m"
+            },
+            {
+              "value": "+/- 200 m",
+              "label": "+/- 200 m\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "+/- 250 m",
+              "label": "+/- 250 m"
+            },
+            {
+              "value": "+/- 500 m",
+              "label": "+/- 500 m"
+            },
+            {
+              "value": "+/- 1 km",
+              "label": "+/- 1 km"
+            },
+            {
+              "value": "+/- 2 km",
+              "label": "+/- 2 km\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "+/- 5 km",
+              "label": "+/- 5 km"
+            },
+            {
+              "value": "> 5 km",
+              "label": "> 5 km\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "+/- 10 km",
+              "label": "+/- 10 km\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "+/- 50 km",
+              "label": "+/- 50 km\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "+/- 100 km",
+              "label": "+/- 100 km\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            },
+            {
+              "value": "Eksakt",
+              "label": "Stedsangivelsen er eksakt"
+            },
+            {
+              "value": "Usikkert",
+              "label": "Usikkert"
+            },
+            {
+              "value": "Ikke registrert",
+              "label": "Nøyaktighet på stedsangivelse er ikke registrert.\n\nMerknad: Fra og med 2015 benyttes ikke denne verdien for nye data."
+            }
+          ],
+          "definition": "angir nøyaktighet for posisjonsangivelsen",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "NØYAKTIGHETSKREDPOSISJON"
+        }
+      },
+      {
+        "name": "utløsningÅrsak",
+        "type": "UtløsningÅrsak",
+        "description": "hva som utløste skredet eller som var årsaken til at skredet gikk",
+        "cardinality": "0..1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ikke gitt",
+              "label": "Ikke gitt"
+            },
+            {
+              "value": "Naturlig utløst",
+              "label": "Naturlig utløst"
+            },
+            {
+              "value": "Erosjon",
+              "label": "Erosjon"
+            },
+            {
+              "value": "Infiltrasjon av vann",
+              "label": "Infiltrasjon av vann"
+            },
+            {
+              "value": "Høyt poretrykk",
+              "label": "Høyt poretrykk"
+            },
+            {
+              "value": "Rotsprenging/rotvelt",
+              "label": "Rotsprenging/rotvelt"
+            },
+            {
+              "value": "Frostsprenging",
+              "label": "Frostsprenging"
+            },
+            {
+              "value": "Smelting",
+              "label": "Smelting"
+            },
+            {
+              "value": "Kalving",
+              "label": "Kalving"
+            },
+            {
+              "value": "Kunstig utløst",
+              "label": "Kunstig utløst"
+            },
+            {
+              "value": "Ski eller skuterutløst",
+              "label": "Ski eller skuterutløst"
+            },
+            {
+              "value": "Ski eller skuterfjernutløst",
+              "label": "Ski eller skuterfjernutløst"
+            },
+            {
+              "value": "Kunstig utløst testheng",
+              "label": "Kunstig utløst testheng"
+            },
+            {
+              "value": "Kunstig utløst eksplosiva",
+              "label": "Kunstig utløst eksplosiva"
+            },
+            {
+              "value": "Utfylling",
+              "label": "Utfylling"
+            },
+            {
+              "value": "Graving",
+              "label": "Graving"
+            },
+            {
+              "value": "Feil på drenering",
+              "label": "Feil på drenering"
+            },
+            {
+              "value": "Tett stikkrenne",
+              "label": "Tett stikkrenne"
+            }
+          ],
+          "definition": "hva som utløste skredet eller som var årsaken til at skredet gikk",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "UTLØSNINGÅRSAK"
+        }
+      },
+      {
+        "name": "personBerørt",
+        "type": "JaNeiUkjent",
+        "description": "om personer var berørt (skadet/drept) av skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "PERSONBERØRT"
+        }
+      },
+      {
+        "name": "bygningSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om bygninger ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "BYGNINGSKADET"
+        }
+      },
+      {
+        "name": "vegSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om veg/vegrelaterte installasjoner ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "VEGSKADET"
+        }
+      },
+      {
+        "name": "baneSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om jernbane/jernbanerelaterte installasjoner ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "BANESKADET"
+        }
+      },
+      {
+        "name": "skogJordDyrSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om skogbruk/jordbruk/bufe ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "SKOGJORDDYRSKADET"
+        }
+      },
+      {
+        "name": "fremkomstmiddelSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om fremkomstmidler ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "FREMKOMSTMIDDELSKADET"
+        }
+      },
+      {
+        "name": "annetSkadet",
+        "type": "JaNeiUkjent",
+        "description": "om andre økonomiske/samfunnsnyttige installasjoner ble skadet i skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "ANNETSKADET"
+        }
+      },
+      {
+        "name": "evakurering",
+        "type": "JaNeiUkjent",
+        "description": "om det ble igangsatt evakuering i skredområdet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "EVAKUERING"
+        }
+      },
+      {
+        "name": "redningsaskjon",
+        "type": "JaNeiUkjent",
+        "description": "om det ble igangsatt redningsaksjon(er) i skredområdet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "REDNINGSAKSJON"
+        }
+      },
+      {
+        "name": "værObservasjon",
+        "type": "JaNeiUkjent",
+        "description": "om det er gjort værobservasjoner i skredområdet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "VÆROBSERVASJON"
+        }
+      },
+      {
+        "name": "skredtekniskeParametre",
+        "type": "JaNeiUkjent",
+        "description": "om det er registrert skredtekniske parametre om skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "SKREDTEKNISKEPARAMETRE"
+        }
+      },
+      {
+        "name": "flodbølge",
+        "type": "JaNeiUkjent",
+        "description": "om skredet utløste flodbølgeaktivitet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "FLODBØLGE"
+        }
+      },
+      {
+        "name": "øyenvitne",
+        "type": "JaNeiUkjent",
+        "description": "om det var noen øyenvitner til skredet",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "ØYENVITNE"
+        }
+      },
+      {
+        "name": "dokumentasjon",
+        "type": "JaNeiUkjent",
+        "description": "om det finnes noen form for dokumentasjon (bilder, rapporter, avisartikler, osv.)",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Ja",
+              "label": "Ja"
+            },
+            {
+              "value": "Nei",
+              "label": "Nei"
+            },
+            {
+              "value": "Ukjent",
+              "label": "Ukjent"
+            }
+          ],
+          "definition": "enkel kodeliste med valgene Ja, Nei, Ukjent",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "DOKUMENTASJON"
+        }
+      },
+      {
+        "name": "totAntPersOmkommet",
+        "type": "Integer",
+        "description": "hvor mange som omkom i skredet",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTPERSOMKOMMET"
+        }
+      },
+      {
+        "name": "totAntOmkommetBebyggelse",
+        "type": "Integer",
+        "description": "antall omkomne som befant seg i/ved bebyggelse",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETBEBYGGELSE"
+        }
+      },
+      {
+        "name": "totAntOmkommetVeg",
+        "type": "Integer",
+        "description": "antall omkomne som befant seg på veg, gangveg, osv.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETVEG"
+        }
+      },
+      {
+        "name": "totAntOmkommetBane",
+        "type": "Integer",
+        "description": "antall omkomne som befant seg på tog",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETBANE"
+        }
+      },
+      {
+        "name": "totAntOmkommetFriluftsliv",
+        "type": "Integer",
+        "description": "antall omkomne som bedrev friluftsaktiviteter",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETFRILUFTSLIV"
+        }
+      },
+      {
+        "name": "totAntOmkommetAnlegg",
+        "type": "Integer",
+        "description": "antall omkomne som jobbet på anlegg",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETANLEGG"
+        }
+      },
+      {
+        "name": "totAntOmkommetAndre",
+        "type": "Integer",
+        "description": "antall omkomne som befant seg på annet sted/bedrev annen aktivitet",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "TOTANTOMKOMMETANDRE"
+        }
+      },
+      {
+        "name": "kilde",
+        "type": "CharacterString",
+        "description": "navn på etat el.l. som registrerte skredhendelsen, eventuelt kilde hvis skredhendelsen er importert fra andre databaser",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "KILDE"
+        }
+      },
+      {
+        "name": "beskrivelse",
+        "type": "CharacterString",
+        "description": "beskrivelse av skredhendelsen",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BESKRIVELSE"
+        }
+      },
+      {
+        "name": "registreringStatus",
+        "type": "RegistreringStatus",
+        "description": "status for registeringen",
+        "cardinality": "0..1",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [
+            {
+              "value": "Registrert",
+              "label": "Indikerer kun at objektet er registrert."
+            },
+            {
+              "value": "Registrert og godkjent",
+              "label": "Registreringa har vært gjennom en kvalitetskontroll hos en av leverandørene eller av en superbruker. Kvaliteten på skredregistreringa og kvalitetskontrollen kan variere.\n\nMerknad: <i>Kvalitetsnivå A-C </i>erstatter <i>Registrert og godkjent </i>for skredhendelser registrert fra og med 2015 for bedre å differensiere kvaliteten på skredregistreringer."
+            },
+            {
+              "value": "Godkjent kvalitet A",
+              "label": "Krav om at registreringen representerer en faktisk skredhendelse."
+            },
+            {
+              "value": "Godkjent kvalitet B",
+              "label": "Registreringa møter følgende krav:\n<ul>\n<li>Nøyaktighet i tidsangivelse for skredhendelsen på +/- 1 dag eller bedre.   </li>\n<li>Posisjonsnøyaktighet for skredhendelsen på +/- 50 m eller bedre.   </li>\n<li>Det ikke finnes duplikatregistreringer av skredhendelsen.   </li>\n</ul>"
+            },
+            {
+              "value": "Godkjent kvalitet C",
+              "label": "Registreringa møter følgende krav:\n<ul>\n<li>Nøyaktighet i tidsangivelse for skredhendelsen på +/- 1 dag eller bedre.      </li>\n<li>Posisjonsnøyaktighet: Det kreves enten 1) løsne- og utløpsområde som polygon (ingen krav til stedfestingsmetode), eller 2) skredpunkt (nøyaktighet +/- 50 m eller bedre) OG utløpspunkt (nøyaktighet +/- 50 m eller bedre) OG løsnepunkt (nøyaktighet +/- 500 m eller bedre).    </li>\n<li>Korrekt skredtype er benyttet.    </li>\n<li>Det ikke finnes duplikatregistreringer av skredhendelsen.      </li>\n</ul>"
+            }
+          ],
+          "definition": "status for registreringen av skredhendelsen og kvalitetsnivå på denne",
+          "asDictionary": "false",
+          "codeList": "http://skjema.geonorge.no/legg_inn_riktig_url"
+        },
+        "taggedValues": {
+          "SOSI_navn": "REGISTRERINGSTATUS"
+        }
+      },
+      {
+        "name": "registrertDato",
+        "type": "DateTime",
+        "description": "dato for når registeringen ble utført",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "REGISTRERTDATO"
+        }
+      },
+      {
+        "name": "endretDato",
+        "type": "DateTime",
+        "description": "dato for endring av registeringen",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "ENDRETDATO"
+        }
+      },
+      {
+        "name": "superID",
+        "type": "CharacterString",
+        "description": "SuperhendelseID - benyttes hvis skredhendelsen er en del av en superhendelse (for eksempel en stor flom som har ført til flere skredhendelser i et større område)",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "SUPERID"
+        }
+      }
+    ],
+    "abstract": false,
+    "relationships": {
+      "inheritance": [],
+      "associations": []
+    },
+    "package": "Skredhendelser_1.1"
+  }
+]
