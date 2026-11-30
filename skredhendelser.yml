@@ -1,0 +1,12 @@
+metadataId: de19fbbf-3734-47a0-89f5-6c5769071cdd
+output_directory: produktspesifikasjon
+product_slug: skredhendelser
+updated: '2026-11-30'
+outputs: geopackage
+scopes:
+- name: Skredhendelser_UML
+  url: https://sosi.geonorge.no/svn/SOSI/SOSI%20Del%203/Norges%20vassdrags-%20og%20energidirektorat/Skredhendelser_1.1.xml
+  generator: xmi
+  description: Datamodell (SOSI UML (XMI))
+  package: EAPK_9BFE72FC_4F53_40ec_8654_95050412F910
+  package_name: Skredhendelser
