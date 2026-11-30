@@ -1,0 +1,73 @@
+@startuml
+' For wide diagrams, render with: plantuml -DPLANTUML_LIMIT_SIZE=16384 ...
+' The 'scale max' directive below caps the rendered output to prevent the
+' default PlantUML 4096px size limit from cropping the diagram.
+scale max 4000*4000
+
+title Skredhendelser - Skredhendelser_UML - Objekttyper
+
+skinparam backgroundColor #F5F5F5
+skinparam shadowing false
+skinparam RoundCorner 6
+skinparam ArrowColor #6C8198
+skinparam wrapWidth 200
+skinparam class {
+  BackgroundColor #FBF2E8
+  BorderColor #9C8578
+  FontColor #2D201A
+  HeaderBackgroundColor #EFE1D6
+  HeaderFontColor #2D201A
+  AttributeIconSize 0
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #6C8198
+  FontColor #2D201A
+}
+skinparam stereotypeCBackgroundColor #EAD9CE
+skinparam stereotypeCBorderColor #9C8578
+skinparam stereotypeCFontColor #2D201A
+
+package "Objekttyper" {
+
+  class SkredObsHistorisk <<featureType>> {
+    + posisjon [1] : Punkt
+    + skredID [1] : CharacterString
+    + skredType [1] : SkredtypeDetaljert
+    + skredNavn [0..1] : CharacterString
+    + stedsnavn [0..1] : CharacterString
+    + skredTidspunkt [0..1] : Date
+    + nøyaktighetSkredTidspunkt [0..1] : NøyaktighetTidsangivelse
+    + nøyaktighetSkredPosisjon [0..1] : NøyaktighetPosisjonsangivelse
+    + utløsningÅrsak [0..1] : UtløsningÅrsak
+    + personBerørt [1] : JaNeiUkjent
+    + bygningSkadet [1] : JaNeiUkjent
+    + vegSkadet [1] : JaNeiUkjent
+    + baneSkadet [1] : JaNeiUkjent
+    + skogJordDyrSkadet [1] : JaNeiUkjent
+    + fremkomstmiddelSkadet [1] : JaNeiUkjent
+    + annetSkadet [1] : JaNeiUkjent
+    + evakurering [1] : JaNeiUkjent
+    + redningsaskjon [1] : JaNeiUkjent
+    + værObservasjon [1] : JaNeiUkjent
+    + skredtekniskeParametre [1] : JaNeiUkjent
+    + flodbølge [1] : JaNeiUkjent
+    + øyenvitne [1] : JaNeiUkjent
+    + dokumentasjon [1] : JaNeiUkjent
+    + totAntPersOmkommet [0..1] : Integer
+    + totAntOmkommetBebyggelse [0..1] : Integer
+    + totAntOmkommetVeg [0..1] : Integer
+    + totAntOmkommetBane [0..1] : Integer
+    + totAntOmkommetFriluftsliv [0..1] : Integer
+    + totAntOmkommetAnlegg [0..1] : Integer
+    + totAntOmkommetAndre [0..1] : Integer
+    + kilde [0..1] : CharacterString
+    + beskrivelse [0..1] : CharacterString
+    + registreringStatus [0..1] : RegistreringStatus
+    + registrertDato [0..1] : Date
+    + endretDato [0..1] : Date
+    + superID [0..1] : CharacterString
+  }
+}
+
+@enduml
